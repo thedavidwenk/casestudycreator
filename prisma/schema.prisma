@@ -1,0 +1,26 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CaseStudy {
+  id          String   @id @default(cuid())
+  title       String
+  status      String   @default("pre_definition") // pre_definition, detail_planning, finished
+
+  // Store complex data as JSON strings
+  quickAnswers String?  // JSON: { projectName, role, problem, solution, outcome }
+  chatMessages String?  // JSON: Array of chat messages from deep-dive conversation
+  research     String?  // JSON: Research data generated from conversation
+  content      String?  // JSON: Full CaseStudyContent including sections and images
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
